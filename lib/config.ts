@@ -5,8 +5,7 @@ export const APP_SCHEME = 'r4vnmusic'
 export const APP_PACKAGE = 'com.example.musicplayer'
 
 // Upload the APK to GitHub Releases and put its link here
-export const APK_URL =
-  'https://github.com/sobhanzareiking-ux/Msms/actions/runs/46251683495'
+export const APK_URL = `${BASE_PATH}/r4vn-release.apk`
 
 export const DISCORD_URL = 'https://discord.gg/your-invite'
 
