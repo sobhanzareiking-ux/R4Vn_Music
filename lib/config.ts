@@ -6,7 +6,7 @@ export const APP_PACKAGE = 'com.example.musicplayer'
 
 // Upload the APK to GitHub Releases and put its link here
 export const APK_URL =
-  'https://github.com/YOUR_USERNAME/YOUR_REPO/releases/latest/download/r4vn-music.apk'
+  'https://github.com/sobhanzareiking-ux/Msms/actions/runs/46251683495'
 
 export const DISCORD_URL = 'https://discord.gg/your-invite'
 
