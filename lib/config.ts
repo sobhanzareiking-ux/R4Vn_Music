@@ -4,8 +4,7 @@ export const APP_SCHEME = 'r4vnmusic'
 // Pick the final id BEFORE publishing to Google Play: changing it later makes a different app.
 export const APP_PACKAGE = 'com.example.musicplayer'
 
-// Upload the APK to GitHub Releases and put its link here
-export const APK_URL = `${BASE_PATH}/r4vn-release.apk`
+export const APK_URL = 'https://sobhanzareiking-ux.github.io/R4Vn_Music/r4vn-release.apk'
 
 export const DISCORD_URL = 'https://discord.gg/your-invite'
 
