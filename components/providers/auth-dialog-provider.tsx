@@ -51,7 +51,8 @@ export function AuthDialogProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       const code = (e as { code?: string }).code
       if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
-                toast.error('Sign-in failed: ' + String(code ?? e))
+        toast.error('Sign-in failed: ' + String(code ?? e))
+      }
     } finally {
       setBusy(false)
     }
