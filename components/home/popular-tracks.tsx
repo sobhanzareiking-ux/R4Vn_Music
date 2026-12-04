@@ -19,7 +19,7 @@ function PopularRow({ track }: { track: Track }) {
         type="button"
         onClick={() => player.play(track)}
         aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-        className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border"
+        className="press relative size-12 shrink-0 overflow-hidden rounded-xl"
       >
         <TrackCover track={track} playing={isPlaying} className="size-full" />
       </button>
@@ -29,7 +29,7 @@ function PopularRow({ track }: { track: Track }) {
       </div>
       <Button
         variant="ghost"
-        size="icon-sm"
+        size="icon"
         onClick={send}
         disabled={sending || levelLocked}
         aria-label={inboxItem ? `Send ${track.title} to app again` : `Send ${track.title} to app`}
@@ -38,9 +38,9 @@ function PopularRow({ track }: { track: Track }) {
         {inboxItem?.status === 'delivered' ? <Check className="size-4 text-primary" /> : <Send className="size-4" />}
       </Button>
       <Button
-        variant="outline"
+        variant="secondary"
         size="icon"
-        className="rounded-full border-primary/60 text-primary"
+        className="text-primary"
         onClick={() => player.play(track)}
         aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
       >
@@ -52,7 +52,7 @@ function PopularRow({ track }: { track: Track }) {
 
 export function PopularTracks() {
   return (
-    <section aria-label="Popular tracks" className="panel p-5">
+    <section aria-label="Popular tracks" className="panel min-w-0 p-5">
       <SectionHeader icon={Flame} title="Popular Tracks" href="/music/" />
       <ul className="flex flex-col gap-3.5">
         {CATALOG.slice(0, 4).map((t) => (

@@ -34,7 +34,7 @@ export function SettingsPanel() {
   const { openAuthDialog } = useAuthDialog()
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid min-w-0 max-w-3xl gap-5">
       <section className="panel p-6">
         <h2 className="font-bold">Account</h2>
         {user ? (
@@ -44,7 +44,7 @@ export function SettingsPanel() {
               <p className="truncate font-semibold">{user.displayName}</p>
               <p className="truncate text-sm text-muted-foreground">{user.email}</p>
             </div>
-            <Button variant="secondary" className="gap-2" onClick={() => signOut()}>
+            <Button variant="secondary" onClick={() => signOut()}>
               <LogOut className="size-4" aria-hidden="true" />
               Sign out
             </Button>
@@ -52,7 +52,7 @@ export function SettingsPanel() {
         ) : (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">You are browsing as a guest.</p>
-            <Button className="rounded-full" onClick={openAuthDialog}>
+            <Button onClick={openAuthDialog}>
               Sign in with Google
             </Button>
           </div>
@@ -73,7 +73,7 @@ export function SettingsPanel() {
           <h2 className="font-bold">Android app</h2>
           <p className="mt-1 text-sm text-muted-foreground">Install R4Vn Music to receive tracks and themes automatically.</p>
         </div>
-        <Button className="gap-2 rounded-full" nativeButton={false} render={<a href={APK_URL} />}>
+        <Button nativeButton={false} render={<a href={APK_URL} />}>
           <Download className="size-4" aria-hidden="true" />
           Download APK
         </Button>
@@ -97,7 +97,7 @@ export function SettingsPanel() {
             <h2 className="font-bold">Delete my account and data</h2>
             <p className="mt-1 text-sm text-muted-foreground">Removes your profile, RP, library, purchases and settings. This cannot be undone.</p>
           </div>
-          <Button variant="destructive" className="gap-2" onClick={() => setConfirmOpen(true)}>
+          <Button variant="destructive" onClick={() => setConfirmOpen(true)}>
             <Trash2 className="size-4" aria-hidden="true" />
             Delete
           </Button>

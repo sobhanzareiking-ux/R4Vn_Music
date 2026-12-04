@@ -93,16 +93,16 @@ export function TrackCard({ track }: { track: Track }) {
   }
 
   return (
-    <article className="panel group flex flex-col gap-4 p-4 transition-colors hover:border-primary/60">
+    <article className="panel group flex min-w-0 flex-col gap-4 p-4">
       <div className="flex items-center gap-4">
         <button
           type="button"
           onClick={() => player.play(track)}
           aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-          className="relative size-20 shrink-0 overflow-hidden rounded-xl outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+          className="press relative size-20 shrink-0 overflow-hidden rounded-2xl outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <TrackCover track={track} playing={isPlaying} className="size-full" />
-          <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100">
             {isPlaying ? (
               <Pause className="size-7 fill-white text-white" />
             ) : (
@@ -115,7 +115,7 @@ export function TrackCard({ track }: { track: Track }) {
           <h3 className="truncate font-semibold">{track.title}</h3>
           <p className="truncate text-sm text-muted-foreground">{track.artist}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-secondary px-2 py-0.5">{track.genre}</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5">{track.genre}</span>
             <span
               className={`rounded-full px-2 py-0.5 ${
                 isFree ? 'bg-primary/20 text-primary' : 'bg-chart-4/15 text-chart-4'
@@ -189,7 +189,7 @@ export function TrackCard({ track }: { track: Track }) {
         onClick={send}
         disabled={sending}
         variant={levelLocked || inboxItem?.status === 'delivered' ? 'secondary' : 'default'}
-        className="h-10 w-full gap-2"
+        className="w-full"
       >
         {levelLocked ? (
           <>

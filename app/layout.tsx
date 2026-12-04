@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Orbitron } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import { AuthProvider } from '@/components/providers/auth-provider'
 import { AuthDialogProvider } from '@/components/providers/auth-dialog-provider'
@@ -9,23 +9,24 @@ import { BASE_PATH } from '@/lib/config'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const orbitron = Orbitron({ subsets: ['latin'], variable: '--font-orbitron', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'R4Vn Music | Your Music. Your Style.',
   description:
     'Pick tracks and themes on the web and R4Vn Music downloads them to your Android app automatically. Listen in the app to earn RP and unlock more.',
-  icons: { icon: `${BASE_PATH}/icon.svg` },
+  icons: { icon: `${BASE_PATH}/icon.png`, apple: `${BASE_PATH}/apple-icon.png` },
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
   colorScheme: 'dark',
-  themeColor: '#0d0a18',
+  themeColor: '#050b12',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${orbitron.variable}`}>
+    <html lang="en" className={`${inter.variable}`}>
       <body className="font-sans antialiased">
         <AuthProvider>
           <AuthDialogProvider>

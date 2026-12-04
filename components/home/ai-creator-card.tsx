@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, Film, Palette, Sparkles, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { asset } from '@/lib/config'
 
 const TOOLS = [
   { label: 'Theme Maker', icon: Palette },
@@ -11,14 +10,11 @@ const TOOLS = [
 
 export function AiCreatorCard() {
   return (
-    <section aria-label="R4Vn AI Creator" className="panel relative isolate flex flex-col gap-4 overflow-hidden p-5">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={asset('/images/ai-chip.png')}
-        alt=""
-        className="absolute inset-0 -z-20 size-full object-cover object-right opacity-80"
+    <section aria-label="R4Vn AI Creator" className="panel relative isolate flex min-w-0 flex-col gap-4 overflow-hidden p-5">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(70%_80%_at_100%_100%,rgb(59_158_255/0.22),transparent)]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-card via-card/80 to-transparent" />
 
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2.5 text-base font-bold">
@@ -32,7 +28,7 @@ export function AiCreatorCard() {
       <p className="max-w-[16rem] text-sm leading-6 text-foreground/80">
         Create your own themes, animations, and visualizers with the power of AI.
       </p>
-      <Button className="w-fit gap-2 rounded-full" size="lg" nativeButton={false} render={<Link href="/ai/" />}>
+      <Button className="w-fit" size="lg" nativeButton={false} render={<Link href="/ai/" />}>
         Open AI Studio
         <ArrowRight className="size-4" aria-hidden="true" />
       </Button>

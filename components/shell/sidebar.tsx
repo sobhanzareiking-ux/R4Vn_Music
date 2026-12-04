@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Download, Gem, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Logo } from '@/components/logo'
-import { Waveform } from '@/components/waveform'
+import { EqBars } from '@/components/eq-bars'
 import { NAV_ITEMS } from '@/components/shell/nav-items'
 import { useAuth } from '@/components/providers/auth-provider'
 import { useAuthDialog } from '@/components/providers/auth-dialog-provider'
@@ -26,7 +26,7 @@ export function Sidebar() {
   const earned = profile?.totalEarned ?? 0
 
   return (
-    <aside className="fixed inset-y-0 start-0 z-30 hidden w-60 flex-col border-e border-border bg-sidebar/90 p-4 backdrop-blur-md lg:flex">
+    <aside className="fixed inset-y-0 start-0 z-30 hidden w-60 flex-col overflow-y-auto border-e border-white/10 bg-sidebar/80 p-4 backdrop-blur-xl lg:flex">
       <Link href="/" className="px-2 py-2" aria-label="R4Vn Music home">
         <Logo />
       </Link>
@@ -39,16 +39,14 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
-                active
-                  ? 'bg-primary/20 text-foreground before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-primary'
-                  : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
+              className={`press flex h-11 items-center gap-3 rounded-full px-4 text-sm font-medium ${
+                active ? 'bubble text-foreground' : 'text-muted-foreground hover:bg-white/8 hover:text-foreground'
               }`}
             >
-              <item.icon className={`size-5 ${active ? 'text-primary' : ''}`} aria-hidden="true" />
+              <item.icon className="size-5 shrink-0" aria-hidden="true" />
               {item.label}
               {item.badge && (
-                <span className="ms-auto rounded-md bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground">
+                <span className="ms-auto rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
                   {item.badge}
                 </span>
               )}
@@ -62,7 +60,7 @@ export function Sidebar() {
           <p className="text-xs text-muted-foreground">R4Vn Points</p>
           {user && profile ? (
             <>
-              <p className="mt-1 flex items-center gap-2 font-display text-xl font-bold text-primary">
+              <p className="mt-1 flex items-center gap-2 text-xl font-bold text-primary">
                 <Gem className="size-5 fill-primary/30" aria-hidden="true" />
                 {formatNumber(profile.rp)} <span className="text-sm">RP</span>
               </p>
@@ -78,19 +76,19 @@ export function Sidebar() {
           )}
         </div>
 
-        <div className="px-1 text-center">
-          <Waveform count={28} playing={playing} className="h-12 opacity-80" />
-          <p className="mt-2 text-xs text-muted-foreground">Listen. Customize. Create.</p>
+        <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+          <EqBars playing={playing} className="text-primary" />
+          Listen. Customize. Create.
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <Button variant="secondary" size="sm" className="gap-1.5" nativeButton={false} render={<a href={APK_URL} />}>
+          <Button variant="secondary" size="sm" className="flex-1" nativeButton={false} render={<a href={APK_URL} />}>
             <Download className="size-4" aria-hidden="true" />
             Get the app
           </Button>
           <Button
             variant="secondary"
-            size="icon"
+            size="icon-sm"
             aria-label="Join our Discord"
             nativeButton={false}
             render={<a href={DISCORD_URL} target="_blank" rel="noreferrer" />}

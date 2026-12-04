@@ -15,8 +15,8 @@ function TrackRow({ id, onRemove, removeLabel }: { id: string; onRemove: () => v
   const track = TRACKS_BY_ID[id]
   if (!track) return null
   return (
-    <li className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-muted">
-      <TrackCover track={track} className="size-9 shrink-0 rounded-md" />
+    <li className="flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-white/8">
+      <TrackCover track={track} className="size-10 shrink-0 rounded-xl" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{track.title}</p>
         <p className="truncate text-xs text-muted-foreground">{track.artist}</p>
@@ -38,7 +38,7 @@ export function ProfileLibrary() {
         <p className="max-w-sm text-muted-foreground">
           Sign in with the same Google account as your app to see your library, RP and purchases here.
         </p>
-        <Button size="lg" className="rounded-full px-8" onClick={openAuthDialog}>
+        <Button size="lg" className="px-8" onClick={openAuthDialog}>
           Sign in with Google
         </Button>
       </div>
@@ -68,14 +68,14 @@ export function ProfileLibrary() {
   ]
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-5">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="panel p-5">
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <s.icon className="size-4" aria-hidden="true" /> {s.label}
             </p>
-            <p className="mt-2 font-display text-2xl font-bold">{s.value}</p>
+            <p className="mt-2 text-2xl font-bold">{s.value}</p>
           </div>
         ))}
       </div>
@@ -151,7 +151,7 @@ export function ProfileLibrary() {
             return (
               <li
                 key={l.level}
-                className={`rounded-xl border p-4 ${unlocked ? 'border-primary/50 bg-primary/10' : 'border-border bg-background/30'}`}
+                className={`rounded-2xl p-4 ${unlocked ? 'bubble' : 'bg-white/5'}`}
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">

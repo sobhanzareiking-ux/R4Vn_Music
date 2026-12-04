@@ -11,9 +11,9 @@ export function StoreCard() {
   const items = STORE_ITEMS.filter((i) => i.kind === tab).slice(0, 3)
 
   return (
-    <section aria-label="R4Vn Store" className="panel p-5 lg:col-span-2 xl:col-span-1">
+    <section aria-label="R4Vn Store" className="panel min-w-0 p-5 lg:col-span-2 xl:col-span-1">
       <SectionHeader icon={ShoppingCart} title="R4Vn Store" href="/store/" />
-      <div role="tablist" aria-label="Store categories" className="grid grid-cols-3 rounded-full border border-border bg-background/40 p-1">
+      <div role="tablist" aria-label="Store categories" className="grid grid-cols-3 rounded-full bg-white/8 p-1">
         {STORE_TABS.map((t) => (
           <button
             key={t.id}
@@ -21,8 +21,8 @@ export function StoreCard() {
             type="button"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`rounded-full px-2 py-1.5 text-xs font-medium transition-colors ${
-              tab === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+            className={`press h-9 rounded-full px-2 text-xs font-semibold ${
+              tab === t.id ? 'bubble text-foreground' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             {t.label}

@@ -125,14 +125,14 @@ export function CustomizePanel() {
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid min-w-0 gap-5">
       <section className="panel p-6">
         <h2 className="font-bold">Style</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STYLES.map((s) => (
             <button
               key={s.id} type="button" onClick={() => setStyle(s.id)} aria-pressed={style === s.id}
-              className={`rounded-xl border p-4 text-start transition-colors ${style === s.id ? 'border-primary bg-primary/15' : 'border-border hover:bg-accent/50'}`}
+              className={`press rounded-2xl p-4 text-start ${style === s.id ? 'bubble' : 'bg-white/6 hover:bg-white/10'}`}
             >
               <p className="font-semibold">{s.name}</p>
               <p className="mt-1 text-xs text-muted-foreground">{s.note}</p>
@@ -148,7 +148,7 @@ export function CustomizePanel() {
               {MOTION.map((m, i) => (
                 <button
                   key={m} type="button" onClick={() => set({ motion: i })}
-                  className={`h-9 flex-1 rounded-full text-xs font-semibold ${tune.motion === i ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
+                  className={`press h-9 flex-1 rounded-full text-xs font-semibold ${tune.motion === i ? 'bubble text-foreground' : 'bg-white/8 text-muted-foreground'}`}
                 >
                   {m}
                 </button>
@@ -174,7 +174,7 @@ export function CustomizePanel() {
           {ICONS.map((i) => (
             <button
               key={i.id} type="button" onClick={() => setIcon(i.id)} aria-pressed={icon === i.id}
-              className={`flex flex-col items-center gap-2 rounded-xl border p-3 ${icon === i.id ? 'border-primary bg-primary/15' : 'border-border hover:bg-accent/50'}`}
+              className={`press flex flex-col items-center gap-2 rounded-2xl p-3 ${icon === i.id ? 'bubble' : 'bg-white/6 hover:bg-white/10'}`}
             >
               <span
                 className="grid size-14 place-items-center rounded-[22%] text-lg font-bold text-white"
@@ -190,10 +190,10 @@ export function CustomizePanel() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Button className="rounded-full" onClick={save} disabled={saving}>
+        <Button onClick={save} disabled={saving}>
           {user ? 'Save to my account' : 'Sign in to save'}
         </Button>
-        <Button variant="secondary" className="gap-2 rounded-full" onClick={() => openApply(style, icon)}>
+        <Button variant="secondary" onClick={() => openApply(style, icon)}>
           <Smartphone className="size-4" aria-hidden="true" />
           Open in app
         </Button>

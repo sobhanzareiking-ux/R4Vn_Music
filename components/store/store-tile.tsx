@@ -11,7 +11,7 @@ export function StoreTile({ item }: { item: StoreItem }) {
   const { buy, buying, levelLocked, ownedItem } = useBuyItem(item)
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-background/40">
+    <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white/6">
       <div className="relative aspect-square overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset(item.image)} alt={`${item.name} preview`} className="size-full object-cover" loading="lazy" />
@@ -32,7 +32,7 @@ export function StoreTile({ item }: { item: StoreItem }) {
             onClick={buy}
             disabled={buying || !!ownedItem}
             aria-label={ownedItem ? `${item.name} owned` : `Unlock ${item.name} for ${item.rpCost} RP`}
-            className="border border-border"
+            className=""
           >
             {buying ? (
               <Loader2 className="size-4 animate-spin" />

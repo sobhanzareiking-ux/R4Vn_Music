@@ -55,8 +55,8 @@ export function Topbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 lg:flex-nowrap lg:px-8 lg:py-4">
+    <header className="sticky top-0 z-20 border-b border-white/10 bg-background/70 backdrop-blur-xl">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
         <Link href="/" className="lg:hidden" aria-label="R4Vn Music home">
           <Logo className="[&_svg]:size-8" />
         </Link>
@@ -64,7 +64,7 @@ export function Topbar() {
         <form
           onSubmit={onSearch}
           role="search"
-          className="order-last relative w-full lg:order-none lg:max-w-2xl lg:flex-1"
+          className="relative order-last w-full min-w-0 lg:order-none lg:max-w-2xl lg:flex-1"
         >
           <Search
             className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
@@ -75,7 +75,7 @@ export function Topbar() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search for songs, themes, or creators..."
             aria-label="Search"
-            className="h-11 w-full rounded-full border border-border bg-card/60 ps-12 pe-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="glass h-11 w-full min-w-0 rounded-full ps-12 pe-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           />
         </form>
 
@@ -83,11 +83,11 @@ export function Topbar() {
           {user && (
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button variant="ghost" size="icon" aria-label="Notifications" className="relative size-10 rounded-full" />}
+                render={<Button variant="ghost" size="icon" aria-label="Notifications" className="relative" />}
               >
                 <Bell className="size-5" />
                 {pending.length > 0 && (
-                  <span className="absolute end-1.5 top-1.5 size-2.5 rounded-full bg-chart-2 ring-2 ring-background" />
+                  <span className="absolute end-2 top-2 size-2.5 rounded-full bg-primary ring-2 ring-background" />
                 )}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-72">
@@ -116,7 +116,7 @@ export function Topbar() {
           )}
 
           {loading ? (
-            <div className="size-10 animate-pulse rounded-full bg-muted" aria-hidden="true" />
+            <div className="size-10 rounded-full bg-muted" aria-hidden="true" />
           ) : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -148,7 +148,7 @@ export function Topbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button onClick={openAuthDialog} className="rounded-full px-5">
+            <Button onClick={openAuthDialog} className="px-5">
               Sign in
             </Button>
           )}

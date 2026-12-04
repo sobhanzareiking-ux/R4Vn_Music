@@ -29,10 +29,8 @@ export function MusicCatalog() {
             type="button"
             onClick={() => setGenre(g)}
             aria-pressed={genre === g}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-              genre === g
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border text-muted-foreground hover:border-primary/60 hover:text-foreground'
+            className={`press h-9 rounded-full px-4 text-sm font-semibold ${
+              genre === g ? 'bubble text-foreground' : 'bg-white/8 text-muted-foreground hover:bg-white/12'
             }`}
           >
             {g}
@@ -47,7 +45,7 @@ export function MusicCatalog() {
       {filtered.length === 0 ? (
         <p className="mt-12 text-center text-muted-foreground">No tracks found.</p>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((t) => (
             <TrackCard key={t.id} track={t} />
           ))}

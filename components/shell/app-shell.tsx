@@ -6,11 +6,11 @@ import { Topbar } from '@/components/shell/topbar'
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip">
       <Sidebar />
-      <div className="lg:ps-60">
+      <div className="min-w-0 lg:ps-60">
         <Topbar />
-        <main className="px-4 pt-6 pb-44 lg:px-8 lg:pb-36">{children}</main>
+        <main className="min-w-0 px-4 pt-5 pb-48 sm:px-6 lg:px-8 lg:pt-6 lg:pb-36">{children}</main>
       </div>
       <PlayerBar />
       <MobileNav />

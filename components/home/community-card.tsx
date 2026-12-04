@@ -6,16 +6,20 @@ export function CommunityCard() {
   return (
     <section
       aria-label="Community"
-      className="panel flex items-center justify-between gap-4 bg-gradient-to-br from-primary/35 via-card/70 to-card/70 p-6"
+      className="panel relative isolate flex min-w-0 items-center justify-between gap-4 overflow-hidden p-6"
     >
-      <div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_0%_0%,rgb(45_212_232/0.22),transparent)]"
+      />
+      <div className="min-w-0">
         <h2 className="text-lg font-bold">Join the Community!</h2>
         <p className="mt-2 max-w-[15rem] text-sm leading-6 text-foreground/75">
           Share your creations, get rewards and be part of the R4Vn family.
         </p>
         <Button
           size="lg"
-          className="mt-4 gap-2 rounded-full"
+          className="mt-4"
           nativeButton={false}
           render={<a href={DISCORD_URL} target="_blank" rel="noreferrer" />}
         >
@@ -23,7 +27,7 @@ export function CommunityCard() {
           <ArrowRight className="size-4" aria-hidden="true" />
         </Button>
       </div>
-      <MessageCircle className="size-16 shrink-0 fill-primary/30 text-primary sm:size-20" aria-hidden="true" />
+      <MessageCircle className="size-14 shrink-0 fill-primary/25 text-primary sm:size-16" aria-hidden="true" />
     </section>
   )
 }

@@ -18,7 +18,7 @@ export function StoreCatalog() {
         RP is an in-app reward point. It is not money or a cryptocurrency and cannot be bought, sold, transferred or withdrawn.
       </p>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div role="tablist" aria-label="Store categories" className="flex rounded-full border border-border bg-card/60 p-1">
+        <div role="tablist" aria-label="Store categories" className="flex max-w-full rounded-full bg-white/8 p-1">
           {STORE_TABS.map((t) => (
             <button
               key={t.id}
@@ -26,8 +26,8 @@ export function StoreCatalog() {
               type="button"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                tab === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+              className={`press h-9 rounded-full px-5 text-sm font-semibold ${
+                tab === t.id ? 'bubble text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {t.label}
@@ -35,13 +35,13 @@ export function StoreCatalog() {
           ))}
         </div>
         {user && profile && (
-          <p className="flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
+          <p className="flex h-9 items-center gap-2 rounded-full bg-white/8 px-4 text-sm font-semibold text-primary">
             <Gem className="size-4" aria-hidden="true" />
             {formatNumber(profile.rp)} RP available
           </p>
         )}
       </div>
-      <div role="tabpanel" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <div role="tabpanel" className="mt-6 grid min-w-0 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {items.map((item) => (
           <StoreTile key={item.id} item={item} />
         ))}
